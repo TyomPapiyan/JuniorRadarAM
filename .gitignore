@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environments
+.venv/
+.env
+
+# Tool caches
+.ruff_cache/
+.pytest_cache/
+
+# Private data and local databases
+private/
+*.sqlite
+*.db

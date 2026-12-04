@@ -1,0 +1,17 @@
+[project]
+name = "juniorradar"
+version = "0.1.0"
+description = "Telegram channel with real intern/junior IT jobs in Armenia and remote jobs open to Armenia."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
