@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "id": 6272406004,
+      "title": "Picsart AI Creative Pool",
+      "location": {"name": "Yerevan, Armenia"},
+      "absolute_url": "https://picsart.com/careers/job/6272406004?gh_jid=6272406004",
+      "first_published": "2026-12-03T09:38:00-05:00",
+      "updated_at": "2026-12-03T09:38:00-05:00",
+      "company_name": "Picsart",
+      "content": "&lt;p&gt;The AI Creative Pool is Picsart&#39;s in-house creative program, where people make video and static content with generative AI. We work in small squads, and each squad owns its project from first idea to final delivery.&lt;/p&gt;"
+    },
+    {
+      "id": 8392619,
+      "title": "Junior People Operations Specialist",
+      "location": {"name": "Kyiv, Ukraine"},
+      "absolute_url": "https://job-boards.greenhouse.io/pandadoc/jobs/8392619",
+      "first_published": "2026-11-16T13:38:09-05:00",
+      "updated_at": "2026-11-16T13:38:09-05:00",
+      "company_name": "PandaDoc",
+      "content": "&lt;p&gt;We are hiring a &lt;strong&gt;Junior People Operations Specialist&lt;/strong&gt; who will help PandaDoc provide a world-class service people experience for our Ukrainian pandas.&lt;/p&gt;"
+    }
+  ],
+  "meta": {"total": 2}
+}
