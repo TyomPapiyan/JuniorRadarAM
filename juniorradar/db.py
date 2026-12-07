@@ -10,15 +10,23 @@ CREATE TABLE IF NOT EXISTS jobs (
     source_job_id TEXT NOT NULL,
     company       TEXT NOT NULL,
     title         TEXT NOT NULL,
+    dedup_key     TEXT NOT NULL,
     location      TEXT,
     url           TEXT NOT NULL,
     description   TEXT,
     posted_at     TEXT,
     fetched_at    TEXT NOT NULL,
     published_at  TEXT,
-    UNIQUE (source, source_job_id)
+    UNIQUE (source, source_job_id),
+    UNIQUE (dedup_key)
 );
 """
+
+# ponytail: UNIQUE (dedup_key) means a position reopened later with the same title is never
+# saved again; if that happens, add last_seen_at and clean up old rows.
+
+# Cyrillic letters that look like Latin ones ("С++ Developer" vs "C++ Developer").
+_HOMOGLYPHS = str.maketrans("асеорхуі", "aceopxyi")
 
 # Same order as the Job fields, so a row maps to Job(*row).
 _JOB_COLUMNS = "source, source_job_id, company, title, url, location, description, posted_at"
@@ -28,6 +36,13 @@ def connect(path: str) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.execute(SCHEMA)
     return conn
+
+
+def dedup_key(company: str, title: str) -> str:
+    def norm(s: str) -> str:
+        return " ".join(s.lower().translate(_HOMOGLYPHS).split())
+
+    return f"{norm(company)}|{norm(title)}"
 
 
 def save_jobs(conn: sqlite3.Connection, jobs: list[Job]) -> int:
@@ -42,6 +57,7 @@ def save_jobs(conn: sqlite3.Connection, jobs: list[Job]) -> int:
             j.location,
             j.description,
             j.posted_at,
+            dedup_key(j.company, j.title),
             fetched_at,
         )
         for j in jobs
@@ -49,8 +65,8 @@ def save_jobs(conn: sqlite3.Connection, jobs: list[Job]) -> int:
     before = conn.total_changes
     with conn:
         conn.executemany(
-            f"INSERT OR IGNORE INTO jobs ({_JOB_COLUMNS}, fetched_at) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            f"INSERT OR IGNORE INTO jobs ({_JOB_COLUMNS}, dedup_key, fetched_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             rows,
         )
     return conn.total_changes - before

@@ -18,7 +18,7 @@ SENIOR_KEYWORDS = [
     "senior", "sr", "lead", "principal", "staff", "head", "director", "chief", "vp",
     "architect", "expert",
 ]  # fmt: skip
-LOCATION_KEYWORDS = ["armenia", "yerevan", "remote", "worldwide", "anywhere"]
+LOCATION_KEYWORDS = ["armenia", "yerevan", "remote", "world", "anywhere"]
 # Removed from location before matching: "Anywhere in France" is remote limited to one country.
 LOCATION_EXCLUDE = ["anywhere in"]
 

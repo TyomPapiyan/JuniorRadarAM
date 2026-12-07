@@ -21,6 +21,7 @@ from juniorradar.prefilter import is_relevant
         ("Python Developer", None, False),
         ("Deep Researcher", "Yerevan", True),
         ("Fullstack Software Engineer", "Anywhere in France, Belgium, Spain", False),
+        ("Python Developer", "Anywhere in the World", True),
     ],
 )
 def test_is_relevant(title, location, expected):
