@@ -1,0 +1,52 @@
+{
+  "apiVersion": "1",
+  "jobs": [
+    {
+      "id": "97aa06da-0000-4000-8000-000000000001",
+      "title": "Teza 2027 \"Quantitative Research\" Internship",
+      "department": "Research",
+      "employmentType": "Intern",
+      "location": "London",
+      "secondaryLocations": [
+        {"location": "Yerevan", "address": {"postalAddress": {"addressRegion": "Armenia", "addressCountry": "Armenia", "addressLocality": "Yerevan"}}},
+        {"location": "Austin", "address": {"postalAddress": {"addressRegion": "Texas", "addressCountry": "United States", "addressLocality": "Austin"}}}
+      ],
+      "publishedAt": "2026-12-04T15:46:23.222+00:00",
+      "isListed": true,
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "jobUrl": "https://jobs.ashbyhq.com/teza-technologies/97aa06da-0000-4000-8000-000000000001",
+      "descriptionHtml": "<p>We ask you to choose one of the following streams for your trading idea and research.</p>",
+      "descriptionPlain": "\nWe ask you to choose one of the following streams for your trading idea and research.\n"
+    },
+    {
+      "id": "f41aaf7f-0000-4000-8000-000000000002",
+      "title": "DevOps Engineer",
+      "department": "Technology",
+      "employmentType": "FullTime",
+      "location": "Yerevan",
+      "secondaryLocations": [],
+      "publishedAt": "2026-05-29T17:54:00.517+00:00",
+      "isListed": true,
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "jobUrl": "https://jobs.ashbyhq.com/teza-technologies/f41aaf7f-0000-4000-8000-000000000002",
+      "descriptionHtml": "<p><strong>About the role</strong></p><p>Teza is a systematic trading firm building quantitative strategies across multiple asset classes.</p>"
+    },
+    {
+      "id": "fdb06d2f-0000-4000-8000-000000000003",
+      "title": "Stay Connected With Us !",
+      "department": "Talent Network",
+      "employmentType": "FullTime",
+      "location": "London",
+      "secondaryLocations": [],
+      "publishedAt": "2025-02-18T22:14:36.714+00:00",
+      "isListed": false,
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "jobUrl": "https://jobs.ashbyhq.com/teza-technologies/fdb06d2f-0000-4000-8000-000000000003",
+      "descriptionHtml": "<p>Join our Talent Network.</p>",
+      "descriptionPlain": "Join our Talent Network."
+    }
+  ]
+}

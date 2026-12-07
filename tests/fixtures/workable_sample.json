@@ -1,0 +1,48 @@
+{
+  "name": "Sperasoft",
+  "description": null,
+  "jobs": [
+    {
+      "title": "Account Manager",
+      "shortcode": "ED9BBEEAA2",
+      "employment_type": "Full-time",
+      "telecommuting": false,
+      "url": "https://apply.workable.com/j/ED9BBEEAA2",
+      "published_on": "2026-10-23",
+      "created_at": "2026-10-15",
+      "country": "Poland",
+      "city": "Kraków",
+      "state": "Lesser Poland Voivodeship",
+      "locations": [{"country": "Poland", "countryCode": "PL", "city": "Kraków", "region": "Lesser Poland Voivodeship", "hidden": false}],
+      "description": "<p><strong>[EN]</strong></p><ul><li>Own the development and maintenance of strong relationships with Clients, including a complete understanding of their goals.</li></ul>"
+    },
+    {
+      "title": "Account Manager",
+      "shortcode": "ED9BBEEAA2",
+      "employment_type": "Full-time",
+      "telecommuting": false,
+      "url": "https://apply.workable.com/j/ED9BBEEAA2",
+      "published_on": "2026-10-23",
+      "created_at": "2026-10-15",
+      "country": "Poland",
+      "city": "Warsaw",
+      "state": "Masovian Voivodeship",
+      "locations": [{"country": "Poland", "countryCode": "PL", "city": "Warsaw", "region": "Masovian Voivodeship", "hidden": false}],
+      "description": "<p><strong>[EN]</strong></p><ul><li>Own the development and maintenance of strong relationships with Clients, including a complete understanding of their goals.</li></ul>"
+    },
+    {
+      "title": "Junior Functional Tester",
+      "shortcode": "7411A608E4",
+      "employment_type": "Full-time",
+      "telecommuting": false,
+      "url": "https://apply.workable.com/j/7411A608E4",
+      "published_on": "2026-06-25",
+      "created_at": "2026-06-25",
+      "country": "Armenia",
+      "city": "Yerevan",
+      "state": "Yerevan",
+      "locations": [{"country": "Armenia", "countryCode": "AM", "city": "Yerevan", "region": "Yerevan", "hidden": false}],
+      "description": "<p><strong>Please, note! The working schedule for this position is from 8:00 till 16:30 </strong></p><p>We are looking for a Junior QA Engineer/Intern&nbsp;to perform functional testing.</p>"
+    }
+  ]
+}
