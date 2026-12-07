@@ -5,7 +5,9 @@ description = "Telegram channel with real intern/junior IT jobs in Armenia and r
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pydantic>=2.14.4",
+]
 
 [dependency-groups]
 dev = ["pytest", "ruff"]

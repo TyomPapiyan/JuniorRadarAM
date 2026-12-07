@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"is_entry_level\": true,\n  \"level\": \"junior\",\n  \"min_years_experience\": 0,\n  \"english_required\": true,\n  \"english_level\": \"B2\",\n  \"work_mode\": \"onsite\",\n  \"available_from_armenia\": true,\n  \"role_category\": \"backend\",\n  \"stack\": [\n    \"Python\"\n  ],\n  \"internship_paid\": null,\n  \"salary\": null,\n  \"deadline\": null,\n  \"student_status_required\": null,\n  \"is_specific_vacancy\": true\n}"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 393,
+    "candidatesTokenCount": 146,
+    "totalTokenCount": 539,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "cxkXa42LBL2a3boPgfHnIQ"
+}
