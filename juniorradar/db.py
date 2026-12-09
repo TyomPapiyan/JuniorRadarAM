@@ -1,6 +1,7 @@
 import sqlite3
 from datetime import UTC, datetime
 
+from juniorradar.labels import JobLabels
 from juniorradar.models import Job
 
 SCHEMA = """
@@ -15,6 +16,7 @@ CREATE TABLE IF NOT EXISTS jobs (
     url           TEXT NOT NULL,
     description   TEXT,
     posted_at     TEXT,
+    labels        TEXT,  -- JSON from Gemini, NULL = not labeled yet
     fetched_at    TEXT NOT NULL,
     published_at  TEXT,
     UNIQUE (source, source_job_id),
@@ -72,8 +74,28 @@ def save_jobs(conn: sqlite3.Connection, jobs: list[Job]) -> int:
     return conn.total_changes - before
 
 
-def unpublished_jobs(conn: sqlite3.Connection) -> list[Job]:
+def unlabeled_jobs(conn: sqlite3.Connection) -> list[Job]:
     rows = conn.execute(
-        f"SELECT {_JOB_COLUMNS} FROM jobs WHERE published_at IS NULL ORDER BY fetched_at, id"
+        f"SELECT {_JOB_COLUMNS} FROM jobs WHERE labels IS NULL ORDER BY fetched_at, id"
+    )
+    return [Job(*row) for row in rows]
+
+
+def save_labels(conn: sqlite3.Connection, job: Job, labels: JobLabels) -> None:
+    with conn:
+        conn.execute(
+            "UPDATE jobs SET labels = ? WHERE source = ? AND source_job_id = ?",
+            (labels.model_dump_json(), job.source, job.source_job_id),
+        )
+
+
+def publishable_jobs(conn: sqlite3.Connection) -> list[Job]:
+    rows = conn.execute(
+        f"""SELECT {_JOB_COLUMNS} FROM jobs
+        WHERE published_at IS NULL
+          AND json_extract(labels, '$.is_entry_level') = 1
+          AND json_extract(labels, '$.available_from_armenia') = 1
+          AND json_extract(labels, '$.is_specific_vacancy') = 1
+        ORDER BY fetched_at, id"""
     )
     return [Job(*row) for row in rows]

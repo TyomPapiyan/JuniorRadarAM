@@ -1,8 +1,11 @@
 import json
 import os
+import sqlite3
+import time
 import urllib.error
 import urllib.request
 
+from juniorradar.db import save_labels, unlabeled_jobs
 from juniorradar.labels import JobLabels
 from juniorradar.models import Job
 from juniorradar.sources import USER_AGENT
@@ -10,6 +13,11 @@ from juniorradar.sources import USER_AGENT
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 MAX_DESCRIPTION = 8000
+
+
+class RateLimited(RuntimeError):
+    """Gemini answered HTTP 429: stop for today, the rest is labeled on the next run."""
+
 
 PROMPT = """You label job postings. You get one posting as JSON: title, company, location,
 description. Return labels that follow the JSON schema.
@@ -65,6 +73,8 @@ def generate(job: Job) -> dict:
         with urllib.request.urlopen(req, timeout=60) as resp:
             return json.load(resp)
     except urllib.error.HTTPError as e:
+        if e.code == 429:
+            raise RateLimited("Gemini rate limit (HTTP 429)") from None
         try:
             error = json.load(e).get("error", {})
         except ValueError:
@@ -85,3 +95,21 @@ def parse_response(data: dict) -> JobLabels:
 
 def label(job: Job) -> JobLabels:
     return parse_response(generate(job))
+
+
+def label_new(conn: sqlite3.Connection, pause: float = 5.0) -> int:
+    """Label unlabeled jobs; failed ones stay NULL and are retried on the next run."""
+    done = 0
+    for i, job in enumerate(unlabeled_jobs(conn)):
+        if i:
+            time.sleep(pause)
+        try:
+            labels = label(job)
+        except RateLimited:
+            break
+        except (RuntimeError, ValueError, OSError) as e:  # ValidationError is a ValueError
+            print(f"skip: {job.title}: {type(e).__name__}")
+            continue
+        save_labels(conn, job, labels)
+        done += 1
+    return done
