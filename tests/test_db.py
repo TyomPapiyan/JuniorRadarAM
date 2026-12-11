@@ -3,6 +3,7 @@ import re
 from juniorradar.db import (
     connect,
     dedup_key,
+    mark_published,
     publishable_jobs,
     save_jobs,
     save_labels,
@@ -53,7 +54,7 @@ def test_publishable_jobs_skips_published():
         conn.execute(
             "UPDATE jobs SET published_at = '2026-12-06T00:00:00Z' WHERE source_job_id = '1'"
         )
-    assert publishable_jobs(conn) == [OTHER]
+    assert [job for job, _ in publishable_jobs(conn)] == [OTHER]
     conn.close()
 
 
@@ -123,5 +124,17 @@ def test_publishable_jobs_owner_cases():
     save_jobs(conn, [j for j, _ in cases] + [unlabeled])
     for j, labels in cases:
         save_labels(conn, j, labels)
-    assert publishable_jobs(conn) == [good]
+    assert [job for job, _ in publishable_jobs(conn)] == [good]
+    conn.close()
+
+
+def test_mark_published_removes_job_from_publishable():
+    conn = connect(":memory:")
+    save_jobs(conn, [JOB])
+    save_labels(conn, JOB, make_labels())
+    assert publishable_jobs(conn) == [(JOB, make_labels())]
+    mark_published(conn, JOB)
+    assert publishable_jobs(conn) == []
+    (published_at,) = conn.execute("SELECT published_at FROM jobs").fetchone()
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", published_at)
     conn.close()

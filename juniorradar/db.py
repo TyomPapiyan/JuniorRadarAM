@@ -89,13 +89,22 @@ def save_labels(conn: sqlite3.Connection, job: Job, labels: JobLabels) -> None:
         )
 
 
-def publishable_jobs(conn: sqlite3.Connection) -> list[Job]:
+def publishable_jobs(conn: sqlite3.Connection) -> list[tuple[Job, JobLabels]]:
     rows = conn.execute(
-        f"""SELECT {_JOB_COLUMNS} FROM jobs
+        f"""SELECT {_JOB_COLUMNS}, labels FROM jobs
         WHERE published_at IS NULL
           AND json_extract(labels, '$.is_entry_level') = 1
           AND json_extract(labels, '$.available_from_armenia') = 1
           AND json_extract(labels, '$.is_specific_vacancy') = 1
         ORDER BY fetched_at, id"""
     )
-    return [Job(*row) for row in rows]
+    return [(Job(*row[:-1]), JobLabels.model_validate_json(row[-1])) for row in rows]
+
+
+def mark_published(conn: sqlite3.Connection, job: Job) -> None:
+    published_at = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with conn:
+        conn.execute(
+            "UPDATE jobs SET published_at = ? WHERE source = ? AND source_job_id = ?",
+            (published_at, job.source, job.source_job_id),
+        )
